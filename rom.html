@@ -100,6 +100,17 @@
       color: var(--blue);
     }
 
+    .area-group {
+      font-family: 'Amatic SC', cursive;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: .03em;
+      margin: 28px 0 8px;
+    }
+
+    .area-group:first-of-type { margin-top: 0; }
+
     .placeholder {
       padding: 24px 20px;
       border: 2px dashed var(--rule);
@@ -239,14 +250,16 @@
 
   <section id="omraden">
     <h2>Områden</h2>
-    <p><span class="place-name">Trastevere</span><br>
-    Roms bästa kvarter för en kväll ute. Kullerstensgator fulla med barer, restauranger och folk som hänger utomhus med vin i handen. Bra utgångspunkt om ni vill barhoppa.</p>
-
-    <p style="margin-top:24px;"><span class="place-name">Monti</span><br>
+    <h3 class="area-group">Här rekommenderar vi att bo</h3>
+    <p><span class="place-name">Monti</span><br>
     Hippt och mysigt kvarter med vintage-butiker, vinbarer och små restauranger. Lugnt dagtid, livligt på kvällen. Roms mest bohemiska hörn. Det är här i Monti vi äter bröllopsmiddagen! Bor ni här har ni gångavstånd hem efter festen!</p>
 
     <p style="margin-top:24px;"><span class="place-name">Ponte</span><br>
     Området kring Via del Governo Vecchio och Piazza Navona. Smala gator med bra matställen och barer. Centralt med gångavstånd till det mesta men ändå med lokal känsla, så här är ett bra område att bo tycker vi.</p>
+
+    <h3 class="area-group">Fler områden värda ett besök</h3>
+    <p><span class="place-name">Trastevere</span><br>
+    Roms bästa kvarter för en kväll ute. Kullerstensgator fulla med barer, restauranger och folk som hänger utomhus med vin i handen. Bra utgångspunkt om ni vill barhoppa.</p>
 
     <p style="margin-top:24px;"><span class="place-name">Testaccio</span><br>
     Arbetarkvarteret där romarna själva äter. Mindre turister, mer autentiskt. Bra marknad dagtid och bra trattorier.</p>
