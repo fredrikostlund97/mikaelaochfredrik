@@ -267,6 +267,28 @@
 
     .osa-email:hover { color: var(--blue-light); }
 
+    /* ── Undersidor ── */
+    .subpage-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px 32px;
+      margin-top: 8px;
+    }
+
+    .subpage-link {
+      font-family: 'Caveat', cursive;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: none;
+      border-bottom: 3px solid var(--blue-light);
+      padding-bottom: 2px;
+      transition: color .2s;
+    }
+
+    .subpage-link:hover { color: var(--blue-light); }
+
     .deadline {
       margin-top: 16px;
       font-family: 'Amatic SC', cursive;
@@ -485,7 +507,8 @@
     <p>Vi vet att ett bröllop i Rom är mycket att be om, har ni inte möjlighet att komma förstår vi det helt. I och med det önskar vi oss inte heller några presenter.</p>
 
     <p><strong>Resa &amp; boende</strong><br>
-    Ni bokar resa och boende själva</p>
+    Ni bokar resa och boende själva<br>
+    <a href="rom.html#omraden" class="content-link">Områden i Rom</a></p>
 
     <p><strong>Klädkod</strong><br>
     <a href="kladkod.html" class="content-link">Sommarfint</a></p>
@@ -498,6 +521,14 @@
 
     <p><strong>Toastmaster &amp; toastmadame</strong><br>
     Vill ni hålla tal eller hitta på något under middagen? Kontakta vår toastmaster Benjamin och toastmadame Ella på: <a href="mailto:mikaelaochfredrik@gmail.com" class="content-link">mikaelaochfredrik@gmail.com</a></p>
+  </section>
+
+  <section class="centered">
+    <h2>Läs mer</h2>
+    <div class="subpage-links">
+      <a href="kladkod.html" class="subpage-link">Klädkod →</a>
+      <a href="rom.html" class="subpage-link">Rom enligt oss →</a>
+    </div>
   </section>
 
   <section class="centered">
