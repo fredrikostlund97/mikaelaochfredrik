@@ -9,6 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Caveat:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet" />
 
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -98,6 +101,89 @@
       font-size: 24px;
       font-weight: 600;
       color: var(--blue);
+    }
+
+    /* ── Karta ── */
+    #area-map {
+      height: 420px;
+      border-radius: 8px;
+      margin: 4px 0 8px;
+      border: 2px solid var(--rule);
+      z-index: 0;
+    }
+
+    .map-legend {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .map-legend span { white-space: nowrap; margin-right: 14px; }
+
+    .swatch {
+      display: inline-block;
+      width: 12px; height: 12px;
+      border-radius: 3px;
+      vertical-align: -1px;
+      margin-right: 4px;
+    }
+
+    .pin {
+      display: inline-block;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      vertical-align: -1px;
+      margin-right: 4px;
+    }
+
+    .leaflet-container { font-family: 'Patrick Hand', cursive; }
+    #area-map .leaflet-tile-pane { filter: grayscale(.7) sepia(.15) brightness(1.03); }
+    .leaflet-tooltip.area-label {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--blue);
+    }
+    .leaflet-tooltip.area-label::before { display: none; }
+
+    .sight-num {
+      background: #fff;
+      border: 2px solid #1E3A6E;
+      border-radius: 50%;
+      color: #1E3A6E;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 15px;
+      line-height: 20px;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,.25);
+    }
+
+    .sight-list {
+      list-style: none;
+      columns: 2;
+      column-gap: 24px;
+      font-size: 16px;
+      color: var(--muted);
+      margin: -8px 0 20px;
+      line-height: 1.7;
+    }
+
+    .sight-list .n {
+      display: inline-block;
+      width: 20px; height: 20px;
+      border: 2px solid #1E3A6E;
+      border-radius: 50%;
+      background: #fff;
+      color: #1E3A6E;
+      font-size: 13px;
+      line-height: 16px;
+      text-align: center;
+      margin-right: 6px;
+      vertical-align: 1px;
     }
 
     .area-group {
@@ -250,6 +336,22 @@
 
   <section id="omraden">
     <h2>Områden</h2>
+    <div id="area-map" role="img" aria-label="Karta över Rom med Monti, Ponte, Trastevere och Testaccio markerade, samt kyrkan, festen och kända sevärdheter"></div>
+    <p class="map-legend">
+      <span><i class="swatch" style="background:#9FB3D1"></i>Värt ett besök</span>
+      <span><i class="pin" style="background:#B8860B"></i>Vigsel</span>
+      <span><i class="pin" style="background:#C2410C"></i>Middag &amp; fest</span>
+    </p>
+    <ol class="sight-list">
+      <li><span class="n">1</span>Colosseum</li>
+      <li><span class="n">2</span>Forum Romanum</li>
+      <li><span class="n">3</span>Fontana di Trevi</li>
+      <li><span class="n">4</span>Spanska trappan</li>
+      <li><span class="n">5</span>Pantheon</li>
+      <li><span class="n">6</span>Piazza Navona</li>
+      <li><span class="n">7</span>Castel Sant'Angelo</li>
+      <li><span class="n">8</span>Peterskyrkan</li>
+    </ol>
     <h3 class="area-group">Här rekommenderar vi att bo</h3>
     <p><span class="place-name">Monti</span><br>
     Hippt och mysigt kvarter med vintage-butiker, vinbarer och små restauranger. Lugnt dagtid, livligt på kvällen. Roms mest bohemiska hörn. Det är här i Monti vi äter bröllopsmiddagen! Bor ni här har ni gångavstånd hem efter festen!</p>
@@ -325,6 +427,67 @@
   </div>
   <p>Mikaela &amp; Fredrik · 25 september 2027 · Roma</p>
 </footer>
+
+<script>
+(function () {
+  var map = L.map('area-map', { scrollWheelZoom: false, zoomControl: true, zoomSnap: 0.25 });
+  var bounds = L.latLngBounds([]);
+
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(map);
+
+  // Ungefärliga områden som cirklar (radie i meter)
+  var areas = [
+    { name: 'Monti', rec: true, center: [41.8952, 12.4925], radius: 650 },
+    { name: 'Ponte', rec: true, center: [41.8995, 12.4700], radius: 550 },
+    { name: 'Trastevere', rec: false, center: [41.8885, 12.4695], radius: 650 },
+    { name: 'Testaccio', rec: false, center: [41.8768, 12.4755], radius: 500 }
+  ];
+
+  areas.forEach(function (a) {
+    L.circle(a.center, {
+      radius: a.radius,
+      color: a.rec ? '#1E3A6E' : '#6F87AE',
+      weight: 2,
+      fillColor: a.rec ? '#1E3A6E' : '#9FB3D1',
+      fillOpacity: a.rec ? 0.3 : 0.28
+    }).addTo(map).bindTooltip(a.name, { permanent: true, direction: 'center', className: 'area-label' });
+    bounds.extend(L.latLng(a.center).toBounds(a.radius * 2));
+  });
+
+  var wedding = [
+    { name: 'Vigsel: Chiesa di Svezia', pos: [41.9247, 12.4878], color: '#B8860B' },
+    { name: 'Middag &amp; fest: A Casa Tua', pos: [41.8968, 12.4880], color: '#C2410C' }
+  ];
+  wedding.forEach(function (w) {
+    L.circleMarker(w.pos, { radius: 9, color: '#fff', weight: 2, fillColor: w.color, fillOpacity: 1 })
+      .addTo(map).bindTooltip(w.name);
+    bounds.extend(w.pos);
+  });
+
+  // Numrerade sevärdheter, samma ordning som listan under kartan
+  var sights = [
+    ['Colosseum', 41.8902, 12.4922],
+    ['Forum Romanum', 41.8925, 12.4853],
+    ['Fontana di Trevi', 41.9009, 12.4833],
+    ['Spanska trappan', 41.9058, 12.4823],
+    ['Pantheon', 41.8986, 12.4769],
+    ['Piazza Navona', 41.8992, 12.4731],
+    ['Castel Sant\'Angelo', 41.9031, 12.4663],
+    ['Peterskyrkan', 41.9022, 12.4539]
+  ];
+  sights.forEach(function (m, i) {
+    var icon = L.divIcon({ className: 'sight-num', html: String(i + 1), iconSize: [24, 24], iconAnchor: [12, 12] });
+    L.marker([m[1], m[2]], { icon: icon, title: m[0], alt: m[0] })
+      .addTo(map).bindTooltip(m[0], { direction: 'top', offset: [0, -10] });
+    bounds.extend([m[1], m[2]]);
+  });
+
+  map.fitBounds(bounds, { padding: [14, 14] });
+})();
+</script>
 
 </body>
 </html>
